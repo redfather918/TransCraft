@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransCraft · 译创工坊 - YouTube视频译制平台</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="navbar">
+  <div class="nav-brand" onclick="goHome()">
+    <span class="nav-logo">🎬</span>
+    <span class="nav-title">TransCraft <small style="font-size:0.65em;opacity:0.7;">译创工坊</small></span>
+  </div>
+  <div class="nav-actions">
+    <button class="btn btn-ghost" onclick="goHome()">工作台</button>
+  </div>
+</nav>
+
+<!-- ========== 首页视图 ========== -->
+<div id="view-home" class="view active">
+  <div class="hero">
+    <div class="hero-content">
+      <h1>YouTube 视频译制 <span class="hero-accent">一键搞定</span></h1>
+      <p>粘贴链接 → AI 自动识别字幕 → 翻译中文 → 双语字幕 + AI 配音 → 导出成片</p>
+      <div class="url-input-group">
+        <input type="text" id="url-input" class="url-input" placeholder="粘贴 YouTube 视频链接..."
+          onkeydown="if(event.key==='Enter')createProject()">
+        <button class="btn btn-primary btn-lg" onclick="createProject()">
+          <span>开始译制</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+      <div class="hero-tips">
+        <span class="tip-chip">🔗 支持任意 YouTube 链接</span>
+        <span class="tip-chip">📝 中英双语字幕</span>
+        <span class="tip-chip">🎙️ AI 中文配音</span>
+        <span class="tip-chip">🎬 一键导出成片</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2>最近项目</h2>
+      <span class="section-sub" id="project-count"></span>
+    </div>
+    <div id="project-list" class="project-grid">
+      <div class="empty-state">
+        <div class="empty-icon">📂</div>
+        <p>还没有项目，从上方粘贴链接开始吧</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2>工作流程</h2>
+    </div>
+    <div class="workflow-cards">
+      <div class="workflow-card">
+        <div class="wc-icon">🔗</div>
+        <div class="wc-step">Step 1</div>
+        <div class="wc-title">选题导入</div>
+        <div class="wc-desc">粘贴 YouTube 链接，系统自动解析视频信息</div>
+      </div>
+      <div class="workflow-card">
+        <div class="wc-icon">📝</div>
+        <div class="wc-step">Step 2</div>
+        <div class="wc-title">字幕译制</div>
+        <div class="wc-desc">Whisper 识别字幕，AI 翻译中文，双语精确对齐</div>
+      </div>
+      <div class="workflow-card">
+        <div class="wc-icon">🎙️</div>
+        <div class="wc-step">Step 3</div>
+        <div class="wc-title">配音合成</div>
+        <div class="wc-desc">多种音色选择，AI 生成自然中文配音</div>
+      </div>
+      <div class="workflow-card">
+        <div class="wc-icon">🎬</div>
+        <div class="wc-step">Step 4</div>
+        <div class="wc-title">合成导出</div>
+        <div class="wc-desc">字幕 + 配音合成到视频，导出 1080p 成片</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 工作区视图 ========== -->
+<div id="view-workspace" class="view">
+  <!-- 步骤导航 -->
+  <div class="step-nav">
+    <div class="step-nav-inner">
+      <div class="step-item" id="step-nav-1" onclick="goToStep(1)">
+        <div class="step-circle">1</div>
+        <div class="step-label">选题导入</div>
+      </div>
+      <div class="step-connector" id="connector-1"></div>
+      <div class="step-item" id="step-nav-2" onclick="goToStep(2)">
+        <div class="step-circle">2</div>
+        <div class="step-label">字幕译制</div>
+      </div>
+      <div class="step-connector" id="connector-2"></div>
+      <div class="step-item" id="step-nav-3" onclick="goToStep(3)">
+        <div class="step-circle">3</div>
+        <div class="step-label">配音合成</div>
+      </div>
+      <div class="step-connector" id="connector-3"></div>
+      <div class="step-item" id="step-nav-4" onclick="goToStep(4)">
+        <div class="step-circle">4</div>
+        <div class="step-label">合成导出</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 进度条区域 -->
+  <div id="progress-bar-area" class="progress-bar-area hidden">
+    <div class="progress-bar-container">
+      <div class="progress-bar-info">
+        <span id="progress-message" class="progress-message">处理中...</span>
+        <span id="progress-percent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar-track">
+        <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Step 1: 选题导入 ===== -->
+  <div id="step-1" class="step-content active">
+    <div class="step-header">
+      <h2>选题导入</h2>
+      <p>确认视频信息，配置译制参数</p>
+    </div>
+    <div class="step1-layout">
+      <div class="video-info-card" id="video-info-card">
+        <div class="video-info-loading">
+          <div class="spinner"></div>
+          <p>正在解析视频信息...</p>
+        </div>
+      </div>
+      <div class="config-panel">
+        <h3>译制参数</h3>
+        <div class="config-item">
+          <label>字幕显示方式</label>
+          <div class="config-options">
+            <label class="radio-option">
+              <input type="radio" name="subtitleStyle" value="bilingual" checked>
+              <span>中英双语</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="subtitleStyle" value="zh-only">
+              <span>仅中文</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="subtitleStyle" value="en-only">
+              <span>仅英文</span>
+            </label>
+          </div>
+        </div>
+        <div class="config-item">
+          <label>是否启用配音</label>
+          <div class="config-options">
+            <label class="radio-option">
+              <input type="radio" name="enableDubbing" value="true" checked>
+              <span>启用 AI 配音</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="enableDubbing" value="false">
+              <span>仅字幕，不要配音</span>
+            </label>
+          </div>
+        </div>
+        <div class="config-item">
+          <label>输出画质</label>
+          <select id="outputQuality" class="select-input">
+            <option value="1080p">1080p（推荐）</option>
+            <option value="720p">720p（更快）</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="startTranscribe()">
+          <span>开始字幕识别与翻译</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Step 2: 字幕译制 ===== -->
+  <div id="step-2" class="step-content">
+    <div class="step-header">
+      <h2>字幕译制</h2>
+      <p>查看并编辑双语字幕，点击字幕行可跳转视频画面</p>
+    </div>
+    <div class="step2-layout">
+      <div class="video-preview">
+        <div id="video-player" class="video-player">
+          <div class="video-placeholder">
+            <div class="vp-icon">▶</div>
+            <p>视频预览</p>
+          </div>
+        </div>
+        <div class="subtitle-preview" id="subtitle-preview">
+          <div class="sp-en"></div>
+          <div class="sp-zh"></div>
+        </div>
+      </div>
+      <div class="subtitle-editor">
+        <div class="subtitle-editor-header">
+          <h3>双语字幕</h3>
+          <div class="subtitle-actions">
+            <button class="btn btn-sm btn-ghost" onclick="exportSubtitles('srt')">导出 SRT</button>
+            <button class="btn btn-sm btn-ghost" onclick="exportSubtitles('vtt')">导出 VTT</button>
+          </div>
+        </div>
+        <div class="subtitle-table-wrap">
+          <table class="subtitle-table">
+            <thead>
+              <tr>
+                <th class="col-time">时间</th>
+                <th class="col-en">英文原文</th>
+                <th class="col-zh">中文翻译</th>
+                <th class="col-action">操作</th>
+              </tr>
+            </thead>
+            <tbody id="subtitle-tbody"></tbody>
+          </table>
+        </div>
+        <div class="subtitle-editor-footer">
+          <span id="subtitle-count" class="text-muted"></span>
+          <button class="btn btn-primary" onclick="goToStep(3)">
+            <span>下一步：配音合成</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Step 3: 配音合成 ===== -->
+  <div id="step-3" class="step-content">
+    <div class="step-header">
+      <h2>配音合成</h2>
+      <p>选择 AI 音色，生成中文配音</p>
+    </div>
+    <div class="step3-layout">
+      <div class="voice-library">
+        <h3>选择音色</h3>
+        <div id="voice-grid" class="voice-grid"></div>
+      </div>
+      <div class="dubbing-config">
+        <div class="config-item">
+          <label>语速</label>
+          <input type="range" id="dubSpeed" min="0.8" max="1.5" step="0.1" value="1.0" class="range-input" oninput="document.getElementById('speed-value').textContent = this.value + 'x'">
+          <span id="speed-value" class="range-value">1.0x</span>
+        </div>
+        <div class="config-item">
+          <label>背景音乐</label>
+          <div class="config-options">
+            <label class="radio-option">
+              <input type="radio" name="keepBGM" value="true" checked>
+              <span>保留原视频 BGM</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="keepBGM" value="false">
+              <span>纯配音（去除 BGM）</span>
+            </label>
+          </div>
+        </div>
+        <div class="config-item clone-section">
+          <label>声音克隆（可选）</label>
+          <div class="clone-box">
+            <input type="file" id="voice-sample" accept="audio/*" class="file-input">
+            <p class="clone-hint">上传 30 秒以上的声音样本，克隆专属音色</p>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="startDubbing()">
+          <span>🎙️ 开始生成配音</span>
+        </button>
+      </div>
+    </div>
+    <div class="dubbing-result hidden" id="dubbing-result">
+      <div class="result-card">
+        <div class="result-icon">✅</div>
+        <div class="result-text">
+          <h3>配音生成完成</h3>
+          <p id="dubbing-info"></p>
+        </div>
+        <button class="btn btn-primary" onclick="goToStep(4)">
+          <span>下一步：合成导出</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Step 4: 合成导出 ===== -->
+  <div id="step-4" class="step-content">
+    <div class="step-header">
+      <h2>合成导出</h2>
+      <p>将字幕和配音合成到视频中，导出最终成片</p>
+    </div>
+    <div class="step4-layout">
+      <div class="render-config">
+        <h3>输出配置</h3>
+        <div class="render-summary" id="render-summary"></div>
+        <button class="btn btn-primary btn-lg btn-block" onclick="startRender()" id="render-btn">
+          <span>🎬 开始合成视频</span>
+        </button>
+      </div>
+      <div class="render-result hidden" id="render-result">
+        <div class="result-card result-success">
+          <div class="result-icon">🎉</div>
+          <div class="result-text">
+            <h3>视频合成完成！</h3>
+            <p id="render-info"></p>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-primary" onclick="downloadVideo()">
+              <span>⬇ 下载成片</span>
+            </button>
+            <button class="btn btn-ghost" onclick="exportSubtitles('srt')">
+              <span>导出字幕</span>
+            </button>
+          </div>
+        </div>
+        <div class="originality-tips">
+          <h3>💡 二创原创度建议</h3>
+          <div class="tip-item">
+            <span class="tip-num">1</span>
+            <span>加入自己的观点和解读，在关键段落插入个人评论</span>
+          </div>
+          <div class="tip-item">
+            <span class="tip-num">2</span>
+            <span>更换背景音乐，参考同类型优质账号的 BGM 选择</span>
+          </div>
+          <div class="tip-item">
+            <span class="tip-num">3</span>
+            <span>裁剪冗余片段（长时间沉默、重复内容），保持节奏紧凑</span>
+          </div>
+          <div class="tip-item">
+            <span class="tip-num">4</span>
+            <span>添加片头片尾和个人水印，提升账号辨识度</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast 通知 -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

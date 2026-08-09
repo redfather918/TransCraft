@@ -1,0 +1,13 @@
+{
+  "name": "transcraft",
+  "version": "1.0.0",
+  "description": "TransCraft · 译创工坊 - YouTube视频译制与二创平台",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.2"
+  }
+}

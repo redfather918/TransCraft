@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransCraft · 译创工坊 TRD - 技术需求文档</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --card: #ffffff;
+  --primary: #2563eb;
+  --primary-light: #dbeafe;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #7c3aed;
+  --accent-light: #ede9fe;
+  --success: #16a34a;
+  --success-light: #dcfce7;
+  --warning: #d97706;
+  --warning-light: #fef3c7;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --code-bg: #1e293b;
+  --code-text: #e2e8f0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  padding: 0;
+}
+.hero {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #1e3a5f 100%);
+  color: white;
+  padding: 60px 40px 40px;
+  text-align: center;
+}
+.hero h1 { font-size: 2.8em; margin-bottom: 8px; letter-spacing: -1px; }
+.hero .subtitle { font-size: 1.1em; opacity: 0.85; margin-bottom: 12px; }
+.hero .meta { font-size: 0.9em; opacity: 0.6; }
+.hero .badges { margin-top: 16px; }
+.badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 4px 14px;
+  margin: 0 4px;
+  font-size: 0.85em;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+section {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+section h2 {
+  font-size: 1.6em;
+  color: var(--primary);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+section h3 {
+  font-size: 1.25em;
+  margin-top: 28px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+section h4 {
+  font-size: 1.05em;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+p { margin-bottom: 12px; }
+ul, ol { margin-left: 24px; margin-bottom: 12px; }
+li { margin-bottom: 6px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-size: 0.92em;
+}
+th {
+  background: var(--primary);
+  color: white;
+  text-align: left;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+tr:nth-child(even) td { background: #f8fafc; }
+code {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "Fira Code", "Cascadia Code", Consolas, monospace;
+  font-size: 0.88em;
+}
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 12px 0;
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+.info-box {
+  background: var(--primary-light);
+  border-left: 4px solid var(--primary);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0;
+}
+.highlight-box {
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0;
+}
+.warning-box {
+  background: var(--warning-light);
+  border-left: 4px solid var(--warning);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0;
+}
+.success-box {
+  background: var(--success-light);
+  border-left: 4px solid var(--success);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0;
+}
+.danger-box {
+  background: var(--danger-light);
+  border-left: 4px solid var(--danger);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0;
+}
+.priority-p0 { color: var(--danger); font-weight: bold; }
+.priority-p1 { color: var(--warning); font-weight: bold; }
+.priority-p2 { color: var(--success); font-weight: bold; }
+.toc {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.toc h2 { color: var(--text); border: none; font-size: 1.2em; margin-bottom: 12px; }
+.toc ol { list-style: none; counter-reset: toc; }
+.toc ol > li { counter-increment: toc; margin-bottom: 4px; }
+.toc ol > li::before {
+  content: counter(toc) ".";
+  color: var(--primary);
+  font-weight: bold;
+  margin-right: 8px;
+}
+.toc a { color: var(--text); text-decoration: none; }
+.toc a:hover { color: var(--primary); }
+.arch-flow {
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 16px 0;
+  font-family: "Fira Code", "Cascadia Code", Consolas, monospace;
+  font-size: 0.82em;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+.footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--text-muted);
+  font-size: 0.88em;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>TransCraft <span style="font-size:0.5em;color:#93c5fd;">译创工坊</span></h1>
+  <div class="subtitle">YouTube 视频译制与二创平台 · 技术需求文档 (TRD)</div>
+  <div class="meta">文档版本 V1.0 &nbsp;|&nbsp; 2026-08-09 &nbsp;|&nbsp; 状态：待评审</div>
+  <div class="badges">
+    <span class="badge">Node.js</span>
+    <span class="badge">Express</span>
+    <span class="badge">FFmpeg</span>
+    <span class="badge">Whisper</span>
+    <span class="badge">DeepSeek LLM</span>
+    <span class="badge">Edge-TTS</span>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">文档概述</a></li>
+    <li><a href="#s2">系统架构</a></li>
+    <li><a href="#s3">技术选型</a></li>
+    <li><a href="#s4">模块设计</a></li>
+    <li><a href="#s5">数据模型</a></li>
+    <li><a href="#s6">API 接口设计</a></li>
+    <li><a href="#s7">处理流水线设计</a></li>
+    <li><a href="#s8">前端架构</a></li>
+    <li><a href="#s9">部署方案</a></li>
+    <li><a href="#s10">安全方案</a></li>
+    <li><a href="#s11">性能与可扩展性</a></li>
+    <li><a href="#s12">监控与日志</a></li>
+    <li><a href="#s13">测试策略</a></li>
+    <li><a href="#s14">开发里程碑</a></li>
+    <li><a href="#s15">风险与对策</a></li>
+  </ol>
+</div>
+
+<!-- ===== 1. 文档概述 ===== -->
+<section id="s1">
+  <h2>1. 文档概述</h2>
+
+  <div class="info-box">
+    <strong>文档目的：</strong>本文档为 TransCraft（译创工坊）平台的技术需求规格说明，面向开发团队，定义系统架构、模块划分、接口规范、数据模型、部署方案及安全策略，作为开发实施的权威技术参考。
+  </div>
+
+  <h3>1.1 项目背景</h3>
+  <p>TransCraft 是一个 AI 驱动的 YouTube 视频译制平台，核心能力是将 YouTube 视频一键转化为中英双语字幕 + AI 中文配音的成片。产品对应 PRD 文档定义的需求，本 TRD 聚焦技术实现方案。</p>
+
+  <h3>1.2 关联文档</h3>
+  <table>
+    <tr><th>文档</th><th>说明</th><th>状态</th></tr>
+    <tr><td>PRD V1.0</td><td>产品需求文档，定义功能与交互</td><td>已完成</td></tr>
+    <tr><td>TRD V1.0</td><td>本文档，技术需求与架构设计</td><td>本文档</td></tr>
+    <tr><td>README.md</td><td>项目部署与使用说明</td><td>已完成</td></tr>
+  </table>
+
+  <h3>1.3 术语表</h3>
+  <table>
+    <tr><th>术语</th><th>说明</th></tr>
+    <tr><td>Pipeline</td><td>处理流水线，串联下载→识别→翻译→配音→合成五个阶段</td></tr>
+    <tr><td>SSE</td><td>Server-Sent Events，服务端推送实时进度</td></tr>
+    <tr><td>Demo 模式</td><td>使用模拟数据演示完整流程，无需外部依赖</td></tr>
+    <tr><td>Real 模式</td><td>调用真实工具链处理实际视频</td></tr>
+    <tr><td>断点续传</td><td>处理失败后可从当前步骤恢复，无需从头执行</td></tr>
+    <tr><td>二创</td><td>二次创作，将原始视频译制后发布到其他平台</td></tr>
+  </table>
+
+  <h3>1.4 系统运行模式</h3>
+  <table>
+    <tr><th>模式</th><th>用途</th><th>外部依赖</th><th>数据</th></tr>
+    <tr><td>Demo</td><td>演示、测试、UI 验收</td><td>无</td><td>模拟数据</td></tr>
+    <tr><td>Real</td><td>生产环境处理真实视频</td><td>FFmpeg / yt-dlp / Whisper / DeepSeek API / Edge-TTS</td><td>真实视频文件</td></tr>
+  </table>
+  <div class="info-box">
+    <strong>模式切换：</strong>通过环境变量 <code>MODE=demo|real</code> 切换，pipeline.js 内部根据模式选择对应的处理函数。两种模式共享同一套 API 接口和前端界面。
+  </div>
+</section>
+
+<!-- ===== 2. 系统架构 ===== -->
+<section id="s2">
+  <h2>2. 系统架构</h2>
+
+  <h3>2.1 整体架构图</h3>
+  <div class="arch-flow">┌─────────────────────────────────────────────────────────┐
+│                     用户浏览器 (Frontend)                       │
+│                   index.html + app.js + styles.css               │
+│          SSE 长连接接收进度 / fetch 调用 REST API                 │
+└──────────────────────┬──────────────────────────────────────────┘
+                       │ HTTP (REST + SSE)
+                       ▼
+┌─────────────────────────────────────────────────────────┐
+│                   Express Server (port 3001)                    │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐  │
+│  │ Projects │  │ Pipeline │  │  Voices  │  │   SSE    │  │
+│  │   API    │  │   API    │  │   API    │  │ Channel  │  │
+│  └────┬─────┘  └────┬─────┘  └──────────┘  └────┬─────┘  │
+│       │              │                           │         │
+│       ▼              ▼                           │         │
+│  ┌─────────┐  ┌─────────────┐                    │         │
+│  │ Store   │  │  Pipeline   │──── progress ──────┘         │
+│  │ (JSON)  │  │  Engine     │                               │
+│  └─────────┘  └──────┬──────┘                               │
+└───────────────────────┼─────────────────────────────────────┘
+                        │
+          ┌─────────────┼─────────────┐
+          ▼             ▼             ▼
+   ┌────────────┐ ┌──────────┐ ┌────────────┐
+   │  External  │ │  Media   │ │   AI/LLM   │
+   │  Tools     │ │ Storage  │ │   APIs     │
+   ├────────────┤ ├──────────┤ ├────────────┤
+   │ yt-dlp     │ │ /temp    │ │ DeepSeek   │
+   │ FFmpeg     │ │ /data    │ │ Edge-TTS   │
+   │ Whisper    │ │          │ │ (可选Azure)│
+   │ Demucs     │ │          │ │            │
+   └────────────┘ └──────────┘ └────────────┘</div>
+
+  <h3>2.2 架构层次</h3>
+  <table>
+    <tr><th>层次</th><th>组件</th><th>职责</th></tr>
+    <tr><td>表现层</td><td>浏览器前端</td><td>用户交互、参数配置、进度展示、字幕编辑、预览</td></tr>
+    <tr><td>接口层</td><td>Express REST API + SSE</td><td>请求路由、参数校验、进度推送</td></tr>
+    <tr><td>业务层</td><td>Pipeline Engine</td><td>流水线编排、任务调度、断点续传逻辑</td></tr>
+    <tr><td>数据层</td><td>Store (JSON 文件)</td><td>项目状态持久化、字幕数据存储、音频文件管理</td></tr>
+    <tr><td>工具层</td><td>外部进程调用</td><td>yt-dlp 下载、Whisper 识别、FFmpeg 合成、TTS 配音</td></tr>
+    <tr><td>AI 层</td><td>LLM + TTS API</td><td>字幕翻译、上下文优化、语音合成</td></tr>
+  </table>
+
+  <h3>2.3 架构设计原则</h3>
+  <ul>
+    <li><strong>单进程异步：</strong>Node.js 单进程 + async/await 处理并发，适合 I/O 密集型场景（网络下载、API 调用）。CPU 密集任务（Whisper 识别、FFmpeg 编码）通过子进程调用，不阻塞主线程。</li>
+    <li><strong>步骤解耦：</strong>五个处理阶段各自独立，通过 Store 共享状态。任意步骤可单独重试，支持断点续传。</li>
+    <li><strong>模式可切换：</strong>Demo/Real 模式通过策略模式实现，接口不变，底层实现可替换。</li>
+    <li><strong>渐进增强：</strong>核心流程（下载→翻译→字幕嵌入）最小可用，配音/声音克隆/人声分离按需启用。</li>
+    <li><strong>文件即数据库：</strong>V1 使用 JSON 文件存储，无数据库依赖，降低部署门槛。V2 可迁移至 SQLite/PostgreSQL。</li>
+  </ul>
+</section>
+
+<!-- ===== 3. 技术选型 ===== -->
+<section id="s3">
+  <h2>3. 技术选型</h2>
+
+  <h3>3.1 技术栈总览</h3>
+  <table>
+    <tr><th>层次</th><th>技术</th><th>版本</th><th>选择理由</th></tr>
+    <tr><td>运行时</td><td>Node.js</td><td>≥ 18 LTS</td><td>异步 I/O 模型，适合编排多步骤外部工具链</td></tr>
+    <tr><td>Web 框架</td><td>Express</td><td>4.x</td><td>轻量成熟，中间件生态丰富</td></tr>
+    <tr><td>前端</td><td>原生 HTML/CSS/JS</td><td>-</td><td>V1 不引入框架，减少构建复杂度，快速迭代</td></tr>
+    <tr><td>视频下载</td><td>yt-dlp</td><td>latest</td><td>YouTube 下载事实标准，活跃维护</td></tr>
+    <tr><td>语音识别</td><td>OpenAI Whisper</td><td>≥ 3.0</td><td>开源 SOTA 模型，支持 99 种语言</td></tr>
+    <tr><td>视频处理</td><td>FFmpeg</td><td>≥ 6.0</td><td>音视频处理瑞士军刀，字幕嵌入/音轨合并</td></tr>
+    <tr><td>人声分离</td><td>Demucs</td><td>≥ 4.0</td><td>Meta 开源，分离人声与伴奏效果最佳</td></tr>
+    <tr><td>翻译引擎</td><td>DeepSeek API</td><td>v3</td><td>中文翻译质量高，成本低（¥1/百万 token）</td></tr>
+    <tr><td>语音合成</td><td>Edge-TTS</td><td>latest</td><td>微软免费 TTS，8 种中文音色，质量够用</td></tr>
+    <tr><td>声音克隆</td><td>GPT-SoVITS / CosyVoice</td><td>可选</td><td>开源声音克隆，3 秒样本即可复刻音色</td></tr>
+    <tr><td>数据存储</td><td>JSON 文件</td><td>-</td><td>V1 零依赖；V2 迁移 SQLite</td></tr>
+    <tr><td>进程管理</td><td>PM2</td><td>≥ 5.0</td><td>生产环境进程守护、日志收集、自动重启</td></tr>
+  </table>
+
+  <h3>3.2 关键技术决策</h3>
+
+  <h4>3.2.1 为什么选 DeepSeek 而非 Google Translate / DeepL？</h4>
+  <ul>
+    <li><strong>上下文感知：</strong>DeepSeek 可接收整段字幕作为上下文，保持术语一致性和语气连贯；传统 MT 逐句翻译缺乏全局视角</li>
+    <li><strong>成本：</strong>DeepSeek ¥1/百万 token，10 分钟视频约 3000 token，翻译成本约 ¥0.003/视频</li>
+    <li><strong>中文质量：</strong>DeepSeek 中文输出更自然口语化，适合视频场景</li>
+  </ul>
+
+  <h4>3.2.2 为什么选 Whisper 而非 YouTube 自动字幕？</h4>
+  <ul>
+    <li>YouTube 自动字幕覆盖率约 60%，大量视频无字幕</li>
+    <li>Whisper 可识别无字幕视频，且支持时间戳对齐</li>
+    <li>YouTube 自动字幕时间戳不精确，Whisper 输出更精确的词级时间戳</li>
+    <li>可同时生成 SRT/VTT/ASS 多种格式</li>
+  </ul>
+
+  <h4>3.2.3 为什么选 Edge-TTS 而非 Azure TTS / 商业 TTS？</h4>
+  <ul>
+    <li>Edge-TTS 基于微软 Azure Speech 引擎，质量接近付费版</li>
+    <li>完全免费，无 API Key，无调用限制</li>
+    <li>8 种中文音色覆盖主流场景</li>
+    <li>声音克隆需求可通过 GPT-SoVITS 补充，不依赖 TTS 供应商</li>
+  </ul>
+
+  <h4>3.2.4 为什么 V1 不用数据库？</h4>
+  <ul>
+    <li>单机部署，项目数量有限（&lt; 1000），JSON 文件足够</li>
+    <li>零配置部署，降低使用门槛</li>
+    <li>JSON 文件可直接查看调试，开发友好</li>
+    <li>V2 引入 SQLite 时只需迁移 Store 层，接口不变</li>
+  </ul>
+</section>
+
+<!-- ===== 4. 模块设计 ===== -->
+<section id="s4">
+  <h2>4. 模块设计</h2>
+
+  <h3>4.1 模块划分</h3>
+  <div class="arch-flow">transcraft/
+├── server.js              # Express 服务器 + API 路由
+├── lib/
+│   ├── store.js           # 数据持久化层（项目状态、字幕、配置）
+│   ├── pipeline.js        # 处理流水线引擎（5 阶段编排）
+│   └── utils.js           # 工具函数（格式化、ID 生成、文件操作）
+├── public/
+│   ├── index.html         # 单页应用入口
+│   ├── css/styles.css     # 全局样式
+│   └── js/app.js          # 前端逻辑（状态管理、API 调用、渲染）
+├── data/                  # JSON 数据存储目录
+├── temp/                  # 临时文件（视频、音频、中间产物）
+├── package.json
+└── .env                   # 环境变量配置（Real 模式）</div>
+
+  <h3>4.2 server.js — API 路由层</h3>
+  <table>
+    <tr><th>职责</th><th>说明</th></tr>
+    <tr><td>路由定义</td><td>定义所有 REST API 端点 + SSE 端点</td></tr>
+    <tr><td>参数校验</td><td>请求体校验、URL 参数解析</td></tr>
+    <tr><td>SSE 管理</td><td>维护 SSE 客户端连接池，广播进度事件</td></tr>
+    <tr><td>静态服务</td><td>提供 public/ 目录下的前端资源</td></tr>
+    <tr><td>错误处理</td><td>统一错误响应格式</td></tr>
+  </table>
+
+  <h3>4.3 lib/store.js — 数据持久化层</h3>
+  <table>
+    <tr><th>方法</th><th>参数</th><th>返回</th><th>说明</th></tr>
+    <tr><td><code>createProject(url)</code></td><td>YouTube URL</td><td>project 对象</td><td>创建新项目，初始化状态</td></tr>
+    <tr><td><code>getProject(id)</code></td><td>项目 ID</td><td>project 对象 / null</td><td>获取项目完整数据</td></tr>
+    <tr><td><code>updateProject(id, patch)</code></td><td>ID + 更新字段</td><td>更新后对象</td><td>部分更新项目字段</td></tr>
+    <tr><td><code>listProjects()</code></td><td>-</td><td>project 数组</td><td>列出所有项目</td></tr>
+    <tr><td><code>deleteProject(id)</code></td><td>项目 ID</td><td>boolean</td><td>删除项目及其文件</td></tr>
+  </table>
+  <div class="info-box">
+    <strong>存储格式：</strong>每个项目一个 JSON 文件，路径 <code>data/{projectId}.json</code>，包含完整状态（视频信息、字幕数据、配音配置、输出信息、步骤状态）。
+  </div>
+
+  <h3>4.4 lib/pipeline.js — 流水线引擎</h3>
+  <p>核心模块，编排五个处理阶段，支持 Demo/Real 双模式。</p>
+  <table>
+    <tr><th>阶段</th><th>方法</th><th>Demo 模式</th><th>Real 模式</th></tr>
+    <tr><td>1. 视频下载</td><td><code>downloadVideo()</code></td><td>模拟元信息</td><td>yt-dlp 下载 + ffprobe 解析</td></tr>
+    <tr><td>2. 语音识别</td><td><code>transcribe()</code></td><td>模拟字幕数据</td><td>Whisper 模型识别</td></tr>
+    <tr><td>3. 字幕翻译</td><td><code>translate()</code></td><td>模拟翻译</td><td>DeepSeek API 批量翻译</td></tr>
+    <tr><td>4. 配音合成</td><td><code>dub()</code></td><td>模拟音频段</td><td>Edge-TTS / GPT-SoVITS 合成</td></tr>
+    <tr><td>5. 视频合成</td><td><code>render()</code></td><td>模拟输出</td><td>FFmpeg 字幕嵌入 + 音轨合并</td></tr>
+  </table>
+
+  <div class="highlight-box">
+    <strong>断点续传实现：</strong>每个阶段完成后调用 <code>store.updateProject()</code> 持久化结果。阶段开始前检查 <code>project.steps[name].status</code>，若已完成则跳过。失败时状态标记为 <code>error</code>，用户可手动重试该步骤。
+  </div>
+
+  <h3>4.5 public/js/app.js — 前端控制器</h3>
+  <table>
+    <tr><th>模块</th><th>职责</th></tr>
+    <tr><td>状态管理</td><td>维护当前页面、当前项目、处理状态</td></tr>
+    <tr><td>API 客户端</td><td>封装 fetch 调用，统一错误处理</td></tr>
+    <tr><td>SSE 客户端</td><td>EventSource 连接，实时更新进度条</td></tr>
+    <tr><td>视图渲染</td><td>根据状态渲染对应页面（首页/步骤页/编辑器）</td></tr>
+    <tr><td>字幕编辑器</td><td>双语字幕行编辑、时间戳调整、翻译修正</td></tr>
+    <tr><td>音色试听</td><td>音频预览播放</td></tr>
+  </table>
+</section>
+
+<!-- ===== 5. 数据模型 ===== -->
+<section id="s5">
+  <h2>5. 数据模型</h2>
+
+  <h3>5.1 Project 对象</h3>
+  <pre><code>{
+  "id": "proj_mslxz71b86vd",          // 唯一 ID（nanoid 生成）
+  "url": "https://youtu.be/xxx",      // 原始 YouTube URL
+  "status": "rendering",              // 项目状态: pending|analyzing|transcribing|translating|dubbing|rendering|completed|error
+  "createdAt": "2026-08-09T16:00:00Z",
+  "updatedAt": "2026-08-09T16:15:00Z",
+
+  "video": {                          // 视频元信息
+    "id": "dQw4w9WgXcQ",
+    "title": "Never Gonna Give You Up",
+    "channel": "Rick Astley",
+    "duration": 213,                  // 秒
+    "thumbnail": "https://img.youtube.com/...",
+    "description": "..."
+  },
+
+  "subtitles": [                      // 字幕数组（核心数据）
+    {
+      "id": "sub_0",
+      "start": 0.0,                   // 开始时间（秒）
+      "end": 3.5,                     // 结束时间（秒）
+      "startFormatted": "00:00:00,000",  // SRT 格式时间
+      "endFormatted": "00:00:03,500",
+      "en": "We're no strangers to love",
+      "zh": "我们并非爱情的陌生人",
+      "edited": false                 // 用户是否手动编辑过
+    }
+  ],
+
+  "dubbing": {                        // 配音配置与结果
+    "enabled": true,
+    "voiceConfig": {
+      "voiceId": "female-sweet",
+      "voiceName": "甜美女声",
+      "speed": 1.0,
+      "pitch": 0
+    },
+    "audioSegments": [
+      { "subtitleId": "sub_0", "file": "temp/proj_xxx/audio_0.mp3", "duration": 3.2 }
+    ],
+    "voiceClone": {                   // 声音克隆（可选）
+      "enabled": false,
+      "sampleFile": null,
+      "model": "GPT-SoVITS"
+    }
+  },
+
+  "output": {                         // 合成结果
+    "outputFile": "temp/proj_xxx/output.mp4",
+    "resolution": "1920x1080",
+    "size": "45.2MB",
+    "format": "mp4",
+    "subtitlesEmbedded": true,        // 是否嵌入硬字幕
+    "audioTracks": ["original", "chinese_dub"]  // 音轨列表
+  },
+
+  "steps": {                          // 各步骤状态（断点续传依据）
+    "analyze":    { "status": "completed", "startedAt": "...", "completedAt": "..." },
+    "transcribe": { "status": "completed", "startedAt": "...", "completedAt": "..." },
+    "translate":  { "status": "completed", "startedAt": "...", "completedAt": "..." },
+    "dub":        { "status": "completed", "startedAt": "...", "completedAt": "..." },
+    "render":     { "status": "in_progress", "startedAt": "...", "progress": 65 }
+  },
+
+  "settings": {                       // 用户配置
+    "subtitleStyle": {
+      "font": "Noto Sans SC",
+      "fontSize": 24,
+      "primaryColor": "#FFFFFF",
+      "outlineColor": "#000000",
+      "position": "bottom"
+    },
+    "translateEngine": "deepseek",
+    "whisperModel": "base",           // tiny|base|small|medium|large
+    "keepOriginalAudio": true,        // 保留原声音轨
+    "bgmVolume": 30                   // 背景音乐音量百分比
+  }
+}</code></pre>
+
+  <h3>5.2 状态机</h3>
+  <div class="arch-flow">    ┌─────────┐
+    │ pending │ ← 项目创建
+    └────┬────┘
+         ▼
+    ┌───────────┐
+    │ analyzing │ ← 视频下载 & 解析
+    └────┬──────┘
+         ▼
+    ┌──────────────┐
+    │ transcribing │ ← 语音识别
+    └────┬─────────┘
+         ▼
+    ┌─────────────┐
+    │ translating │ ← 字幕翻译
+    └────┬────────┘
+         ▼
+    ┌─────────┐
+    │ dubbing │ ← 配音合成（可跳过）
+    └────┬────┘
+         ▼
+    ┌──────────┐
+    │ rendering│ ← 视频合成
+    └────┬─────┘
+         ▼
+    ┌───────────┐
+    │ completed │ ← 成功
+    └───────────┘
+
+  任意步骤失败 → error 状态 → 可从失败步骤重试</div>
+
+  <h3>5.3 文件存储结构</h3>
+  <div class="arch-flow">data/
+├── proj_mslxz71b86vd.json     # 项目状态
+├── proj_msly0pf8acr4.json
+└── ...
+
+temp/
+├── proj_mslxz71b86vd/          # 每个项目一个临时目录
+│   ├── video.mp4               # 原始视频
+│   ├── audio.wav               # 提取的音频
+│   ├── vocals.wav              # 分离的人声
+│   ├── bgm.wav                 # 分离的伴奏
+│   ├── subtitles.srt           # 英文字幕
+│   ├── subtitles_zh.srt        # 中文字幕
+│   ├── subtitles_dual.srt      # 双语字幕
+│   ├── audio_0.mp3             # 配音片段
+│   ├── audio_1.mp3
+│   ├── ...
+│   ├── dub_merged.mp3          # 合并后的配音音轨
+│   └── output.mp4              # 最终成片
+└── proj_msly0pf8acr4/
+    └── ...</div>
+</section>
+
+<!-- ===== 6. API 接口设计 ===== -->
+<section id="s6">
+  <h2>6. API 接口设计</h2>
+
+  <h3>6.1 接口总览</h3>
+  <table>
+    <tr><th>方法</th><th>路径</th><th>说明</th><th>优先级</th></tr>
+    <tr><td>POST</td><td><code>/api/projects</code></td><td>创建项目（提交 YouTube URL）</td><td class="priority-p0">P0</td></tr>
+    <tr><td>GET</td><td><code>/api/projects</code></td><td>列出所有项目</td><td class="priority-p0">P0</td></tr>
+    <tr><td>GET</td><td><code>/api/projects/:id</code></td><td>获取项目详情</td><td class="priority-p0">P0</td></tr>
+    <tr><td>DELETE</td><td><code>/api/projects/:id</code></td><td>删除项目</td><td class="priority-p1">P1</td></tr>
+    <tr><td>POST</td><td><code>/api/projects/:id/analyze</code></td><td>Step 1: 下载视频 & 解析元信息</td><td class="priority-p0">P0</td></tr>
+    <tr><td>POST</td><td><code>/api/projects/:id/transcribe</code></td><td>Step 2: 语音识别生成字幕</td><td class="priority-p0">P0</td></tr>
+    <tr><td>POST</td><td><code>/api/projects/:id/translate</code></td><td>Step 3: 翻译字幕</td><td class="priority-p0">P0</td></tr>
+    <tr><td>PUT</td><td><code>/api/projects/:id/subtitles</code></td><td>更新字幕（用户编辑）</td><td class="priority-p0">P0</td></tr>
+    <tr><td>POST</td><td><code>/api/projects/:id/dub</code></td><td>Step 4: 配音合成</td><td class="priority-p0">P0</td></tr>
+    <tr><td>POST</td><td><code>/api/projects/:id/render</code></td><td>Step 5: 合成成片</td><td class="priority-p0">P0</td></tr>
+    <tr><td>GET</td><td><code>/api/projects/:id/progress</code></td><td>SSE: 实时进度推送</td><td class="priority-p0">P0</td></tr>
+    <tr><td>GET</td><td><code>/api/voices</code></td><td>获取可用音色列表</td><td class="priority-p0">P0</td></tr>
+    <tr><td>POST</td><td><code>/api/voices/preview</code></td><td>试听音色</td><td class="priority-p1">P1</td></tr>
+    <tr><td>POST</td><td><code>/api/voices/clone</code></td><td>上传声音克隆样本</td><td class="priority-p2">P2</td></tr>
+    <tr><td>GET</td><td><code>/api/projects/:id/download</code></td><td>下载成片</td><td class="priority-p0">P0</td></tr>
+    <tr><td>GET</td><td><code>/api/projects/:id/subtitles/export</code></td><td>导出字幕（SRT/VTT/ASS）</td><td class="priority-p1">P1</td></tr>
+    <tr><td>GET</td><td><code>/api/health</code></td><td>健康检查 + 依赖检测</td><td class="priority-p1">P1</td></tr>
+  </table>
+
+  <h3>6.2 核心接口详细设计</h3>
+
+  <h4>POST /api/projects — 创建项目</h4>
+  <pre><code>// Request
+{
+  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+}
+
+// Response 200
+{
+  "id": "proj_mslxz71b86vd",
+  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "status": "pending",
+  "createdAt": "2026-08-09T16:00:00Z",
+  "steps": { ... }
+}
+
+// Response 400
+{
+  "error": "INVALID_URL",
+  "message": "请输入有效的 YouTube 链接"
+}</code></pre>
+
+  <h4>POST /api/projects/:id/translate — 翻译字幕</h4>
+  <pre><code>// Request (可选 body)
+{
+  "engine": "deepseek",       // deepseek | openai
+  "retranslate": false        // true 时强制重新翻译所有行
+}
+
+// Response 200
+{
+  "status": "completed",
+  "subtitles": [
+    { "id": "sub_0", "en": "...", "zh": "..." },
+    ...
+  ]
+}</code></pre>
+
+  <h4>GET /api/projects/:id/progress — SSE 进度推送</h4>
+  <pre><code>// SSE 事件流
+data: {"type":"connected"}
+
+data: {"type":"step_start","step":"transcribe","message":"开始语音识别..."}
+
+data: {"type":"progress","step":"transcribe","progress":35,"message":"识别中 35%"}
+
+data: {"type":"step_complete","step":"transcribe","message":"识别完成，共 42 条字幕"}
+
+data: {"type":"error","step":"dub","message":"TTS 服务暂时不可用"}
+
+data: {"type":"all_complete","message":"全部完成！"}</code></pre>
+
+  <h4>GET /api/health — 健康检查</h4>
+  <pre><code>// Response 200
+{
+  "status": "ok",
+  "mode": "real",
+  "version": "1.0.0",
+  "uptime": 3600,
+  "dependencies": {
+    "ffmpeg":   { "available": true,  "version": "6.0" },
+    "yt-dlp":   { "available": true,  "version": "2024.03.10" },
+    "whisper":  { "available": true,  "version": "3.0" },
+    "demucs":   { "available": false, "version": null },
+    "deepseek": { "available": true,  "configured": true },
+    "edge-tts": { "available": true,  "configured": false }
+  }
+}</code></pre>
+</section>
+
+<!-- ===== 7. 处理流水线设计 ===== -->
+<section id="s7">
+  <h2>7. 处理流水线设计</h2>
+
+  <h3>7.1 流水线总览</h3>
+  <div class="arch-flow">YouTube URL
+    │
+    ▼
+┌─────────────────────────────────────────┐
+│  Step 1: downloadVideo()                 │
+│  ┌─────────────────────────────────┐     │
+│  │ yt-dlp 下载视频 → video.mp4     │     │
+│  │ ffprobe 解析元信息              │     │
+│  │ 提取音频 → audio.wav            │     │
+│  └─────────────────────────────────┘     │
+│  产出: video 对象 + video.mp4 + audio.wav│
+└──────────────────┬──────────────────────┘
+                   ▼
+┌─────────────────────────────────────────┐
+│  Step 2: transcribe()                    │
+│  ┌─────────────────────────────────┐     │
+│  │ Whisper 模型识别 audio.wav      │     │
+│  │ 生成带时间戳的英文字幕           │     │
+│  │ 输出 SRT + JSON 双格式          │     │
+│  └─────────────────────────────────┘     │
+│  产出: subtitles[] (en + timestamps)     │
+└──────────────────┬──────────────────────┘
+                   ▼
+┌─────────────────────────────────────────┐
+│  Step 3: translate()                     │
+│  ┌─────────────────────────────────┐     │
+│  │ 分批发送字幕至 DeepSeek API     │     │
+│  │ Prompt: 上下文感知翻译           │     │
+│  │ 合并翻译结果到 subtitles[]      │     │
+│  └─────────────────────────────────┘     │
+│  产出: subtitles[] (en + zh)             │
+└──────────────────┬──────────────────────┘
+                   ▼
+┌─────────────────────────────────────────┐
+│  Step 4: dub()  [可选]                   │
+│  ┌─────────────────────────────────┐     │
+│  │ Demucs 分离人声/伴奏            │     │
+│  │ 逐句 Edge-TTS 合成中文配音       │     │
+│  │ 时间戳对齐 → audio_N.mp3        │     │
+│  │ FFmpeg 合并 → dub_merged.mp3    │     │
+│  └─────────────────────────────────┘     │
+│  产出: dub_merged.mp3 + audioSegments[]  │
+└──────────────────┬──────────────────────┘
+                   ▼
+┌─────────────────────────────────────────┐
+│  Step 5: render()                        │
+│  ┌─────────────────────────────────┐     │
+│  │ 生成 ASS 双语字幕文件            │     │
+│  │ FFmpeg 合成:                    │     │
+│  │   - video.mp4 (画面)            │     │
+│  │   - + 硬字幕嵌入                 │     │
+│  │   - + dub_merged.mp3 (中文配音)  │     │
+│  │   - + audio.wav (原声, 可选)     │     │
+│  │   - + bgm.wav (伴奏, 降音量)    │     │
+│  │ → output.mp4                    │     │
+│  └─────────────────────────────────┘     │
+│  产出: output.mp4                        │
+└──────────────────┬──────────────────────┘
+                   ▼
+              成片交付</div>
+
+  <h3>7.2 各阶段技术细节</h3>
+
+  <h4>Step 1: downloadVideo()</h4>
+  <pre><code>// yt-dlp 下载命令
+yt-dlp -f "bestvideo[height<=1080]+bestaudio/best[height<=1080]" \
+  --merge-output-format mp4 \
+  -o "temp/{projectId}/video.mp4" \
+  "https://youtube.com/watch?v=xxx"
+
+// ffprobe 解析元信息
+ffprobe -v quiet -print_format json -show_format -show_streams \
+  "temp/{projectId}/video.mp4"
+
+// 提取音频
+ffmpeg -i video.mp4 -vn -acodec pcm_s16le -ar 16000 -ac 1 audio.wav</code></pre>
+
+  <h4>Step 2: transcribe()</h4>
+  <pre><code>// Whisper Python 调用
+import whisper
+model = whisper.load_model("base")  // tiny|base|small|medium|large
+result = model.transcribe("audio.wav", language="en", task="transcribe")
+
+// 输出格式
+// result["segments"] = [
+//   { "start": 0.0, "end": 3.5, "text": "We're no strangers to love" },
+//   ...
+// ]</code></pre>
+  <div class="warning-box">
+    <strong>性能注意：</strong>Whisper <code>large</code> 模型在 CPU 上约 0.3x 实时速度（10 分钟视频需 ~33 分钟）。推荐使用 <code>base</code> 或 <code>small</code> 模型平衡速度与质量。GPU 环境可使用 <code>large-v3</code>。
+  </div>
+
+  <h4>Step 3: translate()</h4>
+  <pre><code>// DeepSeek API 批量翻译
+// 每 20 行字幕为一批，保持上下文
+const prompt = `你是一位专业的视频字幕翻译。请将以下英文字幕翻译成中文。
+要求：
+1. 保持口语化，适合视频观看
+2. 每行翻译对应一行原文，行数必须一致
+3. 专业术语保持一致性
+4. 保留原始编号
+
+字幕：
+1. ${batch[0].en}
+2. ${batch[1].en}
+...
+`;
+
+// API 调用
+POST https://api.deepseek.com/v1/chat/completions
+{
+  "model": "deepseek-chat",
+  "messages": [{ "role": "user", "content": prompt }],
+  "temperature": 0.3
+}</code></pre>
+
+  <h4>Step 4: dub()</h4>
+  <pre><code>// 1. 人声分离（可选）
+demucs --two-stems vocals -o temp/{projectId}/ audio.wav
+// 产出: vocals.wav + no_vocals.wav
+
+// 2. 逐句 TTS 合成（Edge-TTS）
+edge-tts --voice zh-CN-XiaoxiaoNeural \
+  --text "我们并非爱情的陌生人" \
+  --write-media temp/{projectId}/audio_0.mp3 \
+  --rate "+0%" --pitch "+0Hz"
+
+// 3. 时间戳对齐 + 合并
+// FFmpeg concat 合并所有音频片段
+// 按字幕时间戳在静音轨上放置配音片段
+ffmpeg -f concat -safe 0 -i filelist.txt -c copy dub_merged.mp3</code></pre>
+
+  <h4>Step 5: render()</h4>
+  <pre><code>// 1. 生成 ASS 双语字幕文件
+// 上行英文，下行中文，自定义字体/颜色/位置
+
+// 2. FFmpeg 合成
+ffmpeg -i video.mp4 \
+  -i dub_merged.mp3 \           // 中文配音
+  -i audio.wav \                // 原始音频
+  -filter_complex "
+    [0:v]subtitles=subtitles_dual.ass[vid];   // 嵌入硬字幕
+    [1:a][2:a]amix=inputs=2:duration=first:   // 混合音轨
+    weights='1 0.3'[aout]                     // 原声降至30%
+  " \
+  -map "[vid]" -map "[aout]" \
+  -c:v libx264 -crf 23 -preset medium \
+  -c:a aac -b:a 192k \
+  output.mp4</code></pre>
+
+  <h3>7.3 断点续传与错误恢复</h3>
+  <div class="highlight-box">
+    <strong>设计要点：</strong><br>
+    1. 每个阶段开始前检查 <code>project.steps[name].status</code>，若为 <code>completed</code> 则跳过<br>
+    2. 阶段完成后立即持久化到 JSON 文件，非内存态<br>
+    3. 阶段失败时记录 <code>error</code> 状态和错误信息，不污染已完成步骤<br>
+    4. 前端展示失败步骤的「重试」按钮，调用相同 API 即可恢复<br>
+    5. 翻译阶段支持部分重试——只重新翻译 <code>edited === false</code> 且翻译为空的行
+  </div>
+</section>
+
+<!-- ===== 8. 前端架构 ===== -->
+<section id="s8">
+  <h2>8. 前端架构</h2>
+
+  <h3>8.1 页面结构</h3>
+  <div class="arch-flow">┌─────────────────────────────────────┐
+│            Navbar (固定顶部)              │
+│  🎬 TransCraft 译创工坊    [工作台]      │
+├─────────────────────────────────────┤
+│                                     │
+│  ┌───────────────────────────────┐  │
+│  │         首页 / 工作台           │  │
+│  │  ┌─────────────────────────┐  │  │
+│  │  │   URL 输入框 + 开始按钮   │  │  │
+│  │  └─────────────────────────┘  │  │
+│  │  ┌─────────────────────────┐  │  │
+│  │  │    历史项目列表           │  │  │
+│  │  └─────────────────────────┘  │  │
+│  └───────────────────────────────┘  │
+│                                     │
+│  ┌───────────────────────────────┐  │
+│  │       项目处理页 (4步流程)      │  │
+│  │  ┌────┐ ┌────┐ ┌────┐ ┌────┐ │  │
+│  │  │S1  │→│S2  │→│S3  │→│S4  │ │  │
+│  │  │选题 │ │字幕 │ │配音 │ │合成 │ │  │
+│  │  │导入 │ │译制 │ │合成 │ │导出 │ │  │
+│  │  └────┘ └────┘ └────┘ └────┘ │  │
+│  │                               │  │
+│  │  ┌─────────────────────────┐  │  │
+│  │  │   当前步骤内容区          │  │  │
+│  │  │   (动态渲染)             │  │  │
+│  │  └─────────────────────────┘  │  │
+│  └───────────────────────────────┘  │
+│                                     │
+└─────────────────────────────────────┘</div>
+
+  <h3>8.2 前端状态管理</h3>
+  <pre><code>// 全局状态（app.js 内）
+const state = {
+  currentPage: 'home',         // home | project
+  currentProject: null,        // 当前项目对象
+  currentStep: 1,              // 1-4
+  sseConnection: null,         // EventSource 实例
+  loading: false,
+  error: null
+};
+
+// 页面路由（hash-based）
+// #/            → 首页
+// #/project/:id → 项目处理页</code></pre>
+
+  <h3>8.3 SSE 进度更新机制</h3>
+  <pre><code>// 建立 SSE 连接
+function connectSSE(projectId) {
+  const es = new EventSource(`/api/projects/${projectId}/progress`);
+
+  es.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    switch(data.type) {
+      case 'step_start':    updateStepStatus(data.step, 'processing'); break;
+      case 'progress':      updateProgressBar(data.step, data.progress); break;
+      case 'step_complete': updateStepStatus(data.step, 'completed'); break;
+      case 'error':         showStepError(data.step, data.message); break;
+      case 'all_complete':  showCompleteScreen(); break;
+    }
+  };
+
+  es.onerror = () => {
+    // 自动重连，最多 3 次
+  };
+}</code></pre>
+
+  <h3>8.4 字幕编辑器设计</h3>
+  <table>
+    <tr><th>功能</th><th>交互</th><th>优先级</th></tr>
+    <tr><td>双语对照显示</td><td>左英文右中文，时间戳在左</td><td class="priority-p0">P0</td></tr>
+    <tr><td>行内编辑中文</td><td>点击中文文本即可编辑，失焦自动保存</td><td class="priority-p0">P0</td></tr>
+    <tr><td>时间戳调整</td><td>点击时间戳弹出时间选择器</td><td class="priority-p1">P1</td></tr>
+    <tr><td>单行重新翻译</td><td>每行右侧「重译」按钮</td><td class="priority-p1">P1</td></tr>
+    <tr><td>批量重新翻译</td><td>选中多行后「批量重译」</td><td class="priority-p2">P2</td></tr>
+    <tr><td>字幕预览</td><td>点击行跳转视频对应位置</td><td class="priority-p1">P1</td></tr>
+    <tr><td>导出字幕</td><td>SRT / VTT / ASS 格式选择</td><td class="priority-p1">P1</td></tr>
+    <tr><td>搜索过滤</td><td>关键词搜索字幕行</td><td class="priority-p2">P2</td></tr>
+  </table>
+</section>
+
+<!-- ===== 9. 部署方案 ===== -->
+<section id="s9">
+  <h2>9. 部署方案</h2>
+
+  <h3>9.1 部署架构</h3>
+  <div class="arch-flow">┌─────────────────────────────────┐
+│        用户浏览器                 │
+│    (Chrome / Edge / Firefox)     │
+└──────────────┬──────────────────┘
+               │ HTTP :3001
+               ▼
+┌─────────────────────────────────┐
+│     TransCraft Server            │
+│  (PM2 守护进程 / Node.js)       │
+│  ┌───────────┐ ┌─────────────┐  │
+│  │ Express   │ │ Pipeline    │  │
+│  │ :3001     │ │ Engine      │  │
+│  └───────────┘ └──────┬──────┘  │
+│                       │         │
+│  ┌────────────────────┼──────┐  │
+│  │   外部工具链        │      │  │
+│  │  yt-dlp  FFmpeg    │      │  │
+│  │  Whisper Demucs    │      │  │
+│  └────────────────────┼──────┘  │
+└───────────────────────┼─────────┘
+                        │
+           ┌────────────┼────────────┐
+           ▼            ▼            ▼
+    ┌────────────┐ ┌──────────┐ ┌──────────┐
+    │ DeepSeek   │ │ Edge-TTS │ │ YouTube  │
+    │ API        │ │ (免费)   │ │          │
+    └────────────┘ └──────────┘ └──────────┘</div>
+
+  <h3>9.2 环境配置 (.env)</h3>
+  <pre><code># 运行模式
+MODE=real                    # demo | real
+
+# 服务端口
+PORT=3001
+
+# DeepSeek API（翻译引擎）
+DEEPSEEK_API_KEY=sk-xxxxxxxxxxxxxxxxxxxx
+DEEPSEEK_BASE_URL=https://api.deepseek.com/v1
+DEEPSEEK_MODEL=deepseek-chat
+
+# OpenAI API（备选翻译引擎，可选）
+OPENAI_API_KEY=
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-4o-mini
+
+# TTS 配置
+TTS_ENGINE=edge-tts          # edge-tts | azure | sovits
+AZURE_SPEECH_KEY=            # Azure TTS（可选）
+AZURE_SPEECH_REGION=
+
+# Whisper 配置
+WHISPER_MODEL=base           # tiny|base|small|medium|large
+WHISPER_DEVICE=cpu           # cpu | cuda
+
+# 声音克隆（可选）
+SOVITS_API_URL=              # GPT-SoVITS 服务地址
+
+# 视频处理
+MAX_VIDEO_DURATION=1800      # 最大视频时长（秒），默认 30 分钟
+MAX_RESOLUTION=1080          # 最大分辨率
+
+# 文件存储
+DATA_DIR=./data
+TEMP_DIR=./temp
+CLEANUP_HOURS=24             # 临时文件清理周期（小时）</code></pre>
+
+  <h3>9.3 系统依赖安装</h3>
+  <pre><code># 1. FFmpeg
+winget install FFmpeg         # Windows
+brew install ffmpeg           # macOS
+apt install ffmpeg            # Ubuntu/Debian
+
+# 2. yt-dlp
+pip install yt-dlp
+
+# 3. Whisper
+pip install openai-whisper
+
+# 4. Demucs（人声分离，可选）
+pip install demucs
+
+# 5. Edge-TTS
+pip install edge-tts
+
+# 6. PM2（进程管理，可选）
+npm install -g pm2</code></pre>
+
+  <h3>9.4 启动命令</h3>
+  <pre><code># 开发模式（Demo）
+MODE=demo node server.js
+
+# 生产模式（Real）
+MODE=real node server.js
+
+# PM2 守护
+pm2 start server.js --name transcraft --env production
+pm2 logs transcraft
+pm2 restart transcraft</code></pre>
+
+  <h3>9.5 最小可用方案</h3>
+  <div class="success-box">
+    <strong>最小依赖组合（跑通核心流程）：</strong><br>
+    ✅ Node.js 18+<br>
+    ✅ FFmpeg（视频合成）<br>
+    ✅ yt-dlp（视频下载）<br>
+    ✅ Whisper base 模型（语音识别）<br>
+    ✅ DeepSeek API Key（字幕翻译）<br>
+    <br>
+    此组合可完成：下载视频 → 识别字幕 → 翻译中文 → 嵌入双语字幕 → 导出成片<br>
+    <strong>不需要：</strong>Edge-TTS（配音）、Demucs（人声分离）、GPT-SoVITS（声音克隆）
+  </div>
+</section>
+
+<!-- ===== 10. 安全方案 ===== -->
+<section id="s10">
+  <h2>10. 安全方案</h2>
+
+  <h3>10.1 安全风险与对策</h3>
+  <table>
+    <tr><th>风险</th><th>等级</th><th>对策</th></tr>
+    <tr><td>命令注入（yt-dlp/FFmpeg 参数）</td><td style="color:var(--danger);">高</td><td>使用 <code>execFile</code> 替代 <code>exec</code>，参数以数组形式传递，禁止 shell 拼接</td></tr>
+    <tr><td>URL 校验绕过</td><td style="color:var(--danger);">高</td><td>严格校验 YouTube 域名白名单（youtube.com / youtu.be / youtube-nocookie.com），正则提取 video ID</td></tr>
+    <tr><td>API Key 泄露</td><td style="color:var(--danger);">高</td><td>Key 只存在 .env 文件，不进入代码仓库；前端永不接触 Key</td></tr>
+    <tr><td>路径遍历攻击</td><td style="color:var(--warning);">中</td><td>项目 ID 使用 nanoid 随机生成，文件路径拼接后做 path.resolve 校验</td></tr>
+    <tr><td>大文件 DoS</td><td style="color:var(--warning);">中</td><td>限制视频时长（默认 30 分钟）、分辨率（≤ 1080p）、临时目录磁盘配额</td></tr>
+    <tr><td>并发资源耗尽</td><td style="color:var(--warning);">中</td><td>同一时间最多处理 1 个 Real 模式项目（Whisper/FFmpeg 是 CPU 密集型）</td></tr>
+    <tr><td>临时文件堆积</td><td style="color:var(--success);">低</td><td>定时清理 <code>temp/</code> 目录（默认 24 小时）</td></tr>
+    <tr><td>XSS 攻击</td><td style="color:var(--success);">低</td><td>前端使用 <code>textContent</code> 而非 <code>innerHTML</code> 渲染用户内容；字幕文本做 HTML 转义</td></tr>
+  </table>
+
+  <h3>10.2 命令执行安全</h3>
+  <pre><code>// ✅ 安全：使用 execFile + 参数数组
+const { execFile } = require('child_process');
+
+execFile('yt-dlp', [
+  '-f', 'bestvideo[height<=1080]+bestaudio/best[height<=1080]',
+  '--merge-output-format', 'mp4',
+  '-o', `temp/${projectId}/video.mp4`,
+  videoUrl
+], (error, stdout, stderr) => { ... });
+
+// ❌ 危险：禁止使用 exec + 字符串拼接
+exec(`yt-dlp -o "temp/${projectId}/video.mp4" "${videoUrl}"`);</code></pre>
+
+  <h3>10.3 URL 校验</h3>
+  <pre><code>const YOUTUBE_URL_REGEX = /^https?:\/\/(www\.)?(youtube\.com\/(watch\?v=|embed\/|shorts\/)|youtu\.be\/)[\w-]{11}/;
+
+function validateYouTubeUrl(url) {
+  if (!YOUTUBE_URL_REGEX.test(url)) {
+    throw new Error('INVALID_URL');
+  }
+  // 提取 video ID
+  const match = url.match(/[\w-]{11}/);
+  return match ? match[0] : null;
+}</code></pre>
+</section>
+
+<!-- ===== 11. 性能与可扩展性 ===== -->
+<section id="s11">
+  <h2>11. 性能与可扩展性</h2>
+
+  <h3>11.1 性能基线</h3>
+  <table>
+    <tr><th>阶段</th><th>10分钟视频</th><th>30分钟视频</th><th>瓶颈</th></tr>
+    <tr><td>视频下载</td><td>~30s</td><td>~90s</td><td>网络带宽</td></tr>
+    <tr><td>语音识别 (base/CPU)</td><td>~3min</td><td>~10min</td><td>CPU</td></tr>
+    <tr><td>语音识别 (large/GPU)</td><td>~30s</td><td>~90s</td><td>GPU 显存</td></tr>
+    <tr><td>字幕翻译</td><td>~15s</td><td>~45s</td><td>API 并发</td></tr>
+    <tr><td>配音合成</td><td>~60s</td><td>~180s</td><td>TTS 并发</td></tr>
+    <tr><td>视频合成</td><td>~120s</td><td>~360s</td><td>CPU (x264 编码)</td></tr>
+    <tr><td><strong>总计 (CPU)</strong></td><td><strong>~7min</strong></td><td><strong>~22min</strong></td><td>-</td></tr>
+    <tr><td><strong>总计 (GPU)</strong></td><td><strong>~4min</strong></td><td><strong>~12min</strong></td><td>-</td></tr>
+  </table>
+
+  <h3>11.2 优化策略</h3>
+  <table>
+    <tr><th>策略</th><th>适用阶段</th><th>收益</th></tr>
+    <tr><td>Whisper 模型分级</td><td>识别</td><td>短视频用 base，长视频用 small，精度要求高用 large</td></tr>
+    <tr><td>翻译批量并发</td><td>翻译</td><td>多批字幕并发调用 DeepSeek API，3-5 并发</td></tr>
+    <tr><td>TTS 并发合成</td><td>配音</td><td>多句配音并发调用 Edge-TTS，5-10 并发</td></tr>
+    <tr><td>FFmpeg 硬件编码</td><td>合成</td><td>使用 h264_nvenc (NVIDIA) 或 h264_qsv (Intel) 加速编码</td></tr>
+    <tr><td>字幕缓存</td><td>翻译</td><td>相同视频二次处理时复用已有字幕</td></tr>
+    <tr><td>流式处理</td><td>合成</td><td>长视频分段编码后 concat，降低峰值内存</td></tr>
+  </table>
+
+  <h3>11.3 可扩展性设计</h3>
+  <div class="arch-flow">V1 (当前): 单机单进程
+  ├── 适合: 个人使用 / 小规模测试
+  ├── 限制: 同时处理 1 个 Real 项目
+  └── 存储: JSON 文件
+
+V2: 单机多进程 (Worker Pool)
+  ├── 适合: 小团队 (3-5 人)
+  ├── 改进: Pipeline Worker 独立进程，主进程只做调度
+  ├── 并发: 2-3 个项目并行 (受 CPU 核数限制)
+  └── 存储: SQLite
+
+V3: 分布式架构
+  ├── 适合: SaaS 对外服务
+  ├── 架构: API Server + Job Queue (Redis) + Worker Nodes
+  ├── 伸缩: Worker 水平扩展，GPU 节点独立池
+  ├── 存储: PostgreSQL + S3 (视频文件)
+  └── 消息: RabbitMQ / Redis Pub-Sub 替代 SSE</div>
+</section>
+
+<!-- ===== 12. 监控与日志 ===== -->
+<section id="s12">
+  <h2>12. 监控与日志</h2>
+
+  <h3>12.1 日志设计</h3>
+  <table>
+    <tr><th>级别</th><th>使用场景</th><th>示例</th></tr>
+    <tr><td>ERROR</td><td>处理失败、外部工具崩溃</td><td>Whisper 进程退出码 1</td></tr>
+    <tr><td>WARN</td><td>可恢复异常、降级运行</td><td>Demucs 不可用，跳过人声分离</td></tr>
+    <tr><td>INFO</td><td>步骤开始/完成、用户操作</td><td>项目 proj_xxx 开始翻译</td></tr>
+    <tr><td>DEBUG</td><td>详细执行信息（开发环境）</td><td>DeepSeek API 响应 200, 耗时 1.2s</td></tr>
+  </table>
+
+  <pre><code>// 日志格式
+{
+  "timestamp": "2026-08-09T16:00:00.000Z",
+  "level": "INFO",
+  "projectId": "proj_mslxz71b86vd",
+  "step": "translate",
+  "message": "翻译完成，共 42 条字幕",
+  "duration": 15300,
+  "meta": { "batchCount": 3, "apiCalls": 3 }
+}</code></pre>
+
+  <h3>12.2 监控指标</h3>
+  <table>
+    <tr><th>指标</th><th>类型</th><th>告警阈值</th></tr>
+    <tr><td>服务可用性</td><td>健康检查</td><td>连续 3 次失败</td></tr>
+    <tr><td>各步骤平均耗时</td><td>性能</td><td>翻译 &gt; 60s / 10min 视频</td></tr>
+    <tr><td>外部工具可用性</td><td>依赖</td><td>FFmpeg/yt-dlp/Whisper 不可用</td></tr>
+    <tr><td>API 调用失败率</td><td>外部服务</td><td>DeepSeek 失败率 &gt; 5%</td></tr>
+    <tr><td>磁盘使用率</td><td>资源</td><td>temp/ 目录 &gt; 80% 磁盘</td></tr>
+    <tr><td>内存使用</td><td>资源</td><td>Node 进程 &gt; 2GB</td></tr>
+  </table>
+
+  <h3>12.3 进度推送（SSE）可靠性</h3>
+  <ul>
+    <li>SSE 连接断开后前端自动重连（指数退避，最多 3 次）</li>
+    <li>重连后先请求 <code>GET /api/projects/:id</code> 获取完整状态，再建立 SSE</li>
+    <li>SSE 心跳：每 15 秒发送 <code>data: {"type":"ping"}</code> 保活</li>
+    <li>进度事件幂等：前端以 step + status 为准，重复事件不产生副作用</li>
+  </ul>
+</section>
+
+<!-- ===== 13. 测试策略 ===== -->
+<section id="s13">
+  <h2>13. 测试策略</h2>
+
+  <h3>13.1 测试分层</h3>
+  <table>
+    <tr><th>层次</th><th>范围</th><th>工具</th><th>覆盖率目标</th></tr>
+    <tr><td>单元测试</td><td>Store CRUD、URL 校验、时间戳格式化、ID 生成</td><td>Jest</td><td>≥ 80%</td></tr>
+    <tr><td>集成测试</td><td>API 端点全链路（Demo 模式）</td><td>Supertest + Jest</td><td>核心 API 100%</td></tr>
+    <tr><td>E2E 测试</td><td>完整四步流程（Demo 模式）</td><td>Playwright</td><td>关键路径覆盖</td></tr>
+    <tr><td>工具链测试</td><td>外部命令调用与错误处理</td><td>手动 + 脚本</td><td>异常路径覆盖</td></tr>
+  </table>
+
+  <h3>13.2 关键测试用例</h3>
+  <table>
+    <tr><th>用例</th><th>描述</th><th>优先级</th></tr>
+    <tr><td>TC-001</td><td>创建项目 → 完整走完四步 → 下载成片</td><td class="priority-p0">P0</td></tr>
+    <tr><td>TC-002</td><td>无效 URL 输入 → 返回 400 错误</td><td class="priority-p0">P0</td></tr>
+    <tr><td>TC-003</td><td>翻译步骤失败 → 状态标记 error → 重试 → 成功</td><td class="priority-p0">P0</td></tr>
+    <tr><td>TC-004</td><td>字幕编辑 → 保存 → 重新翻译其他行 → 编辑内容不丢失</td><td class="priority-p0">P0</td></tr>
+    <tr><td>TC-005</td><td>跳过配音步骤 → 直接合成（仅字幕嵌入）</td><td class="priority-p1">P1</td></tr>
+    <tr><td>TC-006</td><td>SSE 断开重连 → 进度状态正确恢复</td><td class="priority-p1">P1</td></tr>
+    <tr><td>TC-007</td><td>并发创建 3 个项目 → 排队处理 → 全部完成</td><td class="priority-p1">P1</td></tr>
+    <tr><td>TC-008</td><td>Real 模式：yt-dlp 下载失败 → 错误提示</td><td class="priority-p1">P1</td></tr>
+    <tr><td>TC-009</td><td>Real 模式：Whisper 识别超时 → 超时处理</td><td class="priority-p1">P1</td></tr>
+    <tr><td>TC-010</td><td>删除项目 → 临时文件同步清理</td><td class="priority-p1">P1</td></tr>
+  </table>
+</section>
+
+<!-- ===== 14. 开发里程碑 ===== -->
+<section id="s14">
+  <h2>14. 开发里程碑</h2>
+
+  <table>
+    <tr><th>阶段</th><th>内容</th><th>交付物</th><th>周期</th></tr>
+    <tr><td>M0 ✅</td><td>Demo 模式全流程</td><td>可交互的 Demo 应用</td><td>已完成</td></tr>
+    <tr><td>M1</td><td>Real 模式核心三步（下载+识别+翻译）</td><td>真实视频可下载、识别、翻译</td><td>1-2 周</td></tr>
+    <tr><td>M2</td><td>Real 模式合成 + 字幕嵌入</td><td>真实视频可合成双语字幕成片</td><td>1 周</td></tr>
+    <tr><td>M3</td><td>配音合成（Edge-TTS）+ 人声分离</td><td>真实视频可生成 AI 配音</td><td>1-2 周</td></tr>
+    <tr><td>M4</td><td>声音克隆接入（GPT-SoVITS）</td><td>支持上传样本克隆音色</td><td>2 周</td></tr>
+    <tr><td>M5</td><td>性能优化 + 错误恢复 + 测试覆盖</td><td>生产级稳定性</td><td>1-2 周</td></tr>
+    <tr><td>M6</td><td>多用户支持 + 数据库迁移</td><td>SQLite + 用户隔离</td><td>2 周</td></tr>
+  </table>
+
+  <h3>14.1 M1 详细任务拆分</h3>
+  <table>
+    <tr><th>任务</th><th>说明</th><th>预估</th></tr>
+    <tr><td>依赖检测模块</td><td>启动时检查 yt-dlp/FFmpeg/Whisper 是否安装</td><td>2h</td></tr>
+    <tr><td>downloadVideo (real)</td><td>yt-dlp 下载 + ffprobe 解析 + 音频提取</td><td>4h</td></tr>
+    <tr><td>transcribe (real)</td><td>Whisper Python 脚本调用 + JSON 解析</td><td>6h</td></tr>
+    <tr><td>translate (real)</td><td>DeepSeek API 批量翻译 + 错误重试</td><td>4h</td></tr>
+    <tr><td>.env 配置加载</td><td>dotenv 集成 + 配置校验</td><td>1h</td></tr>
+    <tr><td>健康检查端点</td><td>/api/health 返回依赖状态</td><td>2h</td></tr>
+    <tr><td>集成测试</td><td>真实视频走通三步流程</td><td>4h</td></tr>
+  </table>
+</section>
+
+<!-- ===== 15. 风险与对策 ===== -->
+<section id="s15">
+  <h2>15. 风险与对策</h2>
+
+  <table>
+    <tr><th>风险</th><th>概率</th><th>影响</th><th>对策</th></tr>
+    <tr><td>YouTube 反爬升级导致 yt-dlp 失效</td><td>中</td><td style="color:var(--danger);">高</td><td>锁定 yt-dlp 版本；定时检查更新；备用方案：手动上传视频文件</td></tr>
+    <tr><td>Whisper CPU 推理过慢</td><td>高</td><td style="color:var(--warning);">中</td><td>默认 base 模型；提供模型选择；建议 GPU 环境；faster-whisper 替代</td></tr>
+    <tr><td>DeepSeek API 限流/宕机</td><td>低</td><td style="color:var(--warning);">中</td><td>指数退避重试；备用 OpenAI 引擎；翻译结果缓存</td></tr>
+    <tr><td>Edge-TTS 服务不稳定</td><td>中</td><td style="color:var(--success);">低</td><td>重试机制；备用 Azure TTS；配音为可选步骤</td></tr>
+    <tr><td>FFmpeg 编码 OOM</td><td>低</td><td style="color:var(--warning);">中</td><td>限制分辨率 ≤ 1080p；分段编码；内存监控</td></tr>
+    <tr><td>临时文件撑满磁盘</td><td>中</td><td style="color:var(--danger);">高</td><td>定时清理（24h）；磁盘使用率告警；项目删除时清理</td></tr>
+    <tr><td>字幕翻译质量不稳定</td><td>中</td><td style="color:var(--warning);">中</td><td>批量上下文翻译；用户可编辑修正；支持单行重译</td></tr>
+    <tr><td>版权风险</td><td>中</td><td style="color:var(--danger);">高</td><td>原创度建议提示；免责声明；用户自行承担发布风险</td></tr>
+  </table>
+
+  <div class="warning-box">
+    <strong>版权合规提示：</strong>TransCraft 仅提供技术工具，不对用户二创内容的版权合规性负责。产品在成片完成后展示原创度建议和版权风险提示，引导用户合理使用。用户应确保二创内容符合目标平台的内容政策和版权法规。
+  </div>
+</section>
+
+<div class="footer">
+  <p>TransCraft · 译创工坊 TRD V1.0 · 2026-08-09 · 技术需求文档</p>
+</div>
+
+</div>
+</body>
+</html>
